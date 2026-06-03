@@ -26,8 +26,8 @@ class DashboardController extends Controller
             ->get();
 
         $monthlyRevenue = Payment::select(
-            DB::raw("strftime('%m', payment_date) as month"),
-            DB::raw("strftime('%Y', payment_date) as year"),
+            DB::raw('MONTH(payment_date) as month'),
+            DB::raw('YEAR(payment_date) as year'),
             DB::raw('SUM(amount) as total')
         )
         ->groupBy('year', 'month')

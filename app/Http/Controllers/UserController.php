@@ -11,10 +11,7 @@ use Illuminate\Validation\Rules;
 
 class UserController extends BaseController
 {
-    public function __construct()
-    {
-        $this->middleware('auth');
-    }
+    // Middleware applied via routes/web.php
 
     public function index(Request $request)
     {

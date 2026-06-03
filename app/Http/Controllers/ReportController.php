@@ -148,7 +148,7 @@ class ReportController extends Controller
             ->orderByDesc('total')
             ->get();
 
-        $years = Bill::select(DB::raw("strftime('%Y', date) as year"))
+        $years = Bill::select(DB::raw('YEAR(date) as year'))
             ->distinct()
             ->orderByDesc('year')
             ->pluck('year');
@@ -260,7 +260,7 @@ class ReportController extends Controller
         $totalAmount = $bills->sum('total_amount');
 
         $weeklyBreakdown = Bill::select(
-            DB::raw("strftime('%W', date) as week_number"),
+            DB::raw('WEEK(date) as week_number'),
             DB::raw('COUNT(*) as bill_count'),
             DB::raw('SUM(total_amount) as total')
         )
@@ -286,8 +286,8 @@ class ReportController extends Controller
         $year = $request->input('year', now()->format('Y'));
 
         $monthlyRevenue = Payment::select(
-            DB::raw("strftime('%m', payment_date) as month"),
-            DB::raw("strftime('%Y', payment_date) as year"),
+            DB::raw('MONTH(payment_date) as month'),
+            DB::raw('YEAR(payment_date) as year'),
             DB::raw('SUM(amount) as total'),
             DB::raw('COUNT(*) as payment_count')
         )

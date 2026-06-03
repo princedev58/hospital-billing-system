@@ -56,8 +56,8 @@ class PaymentController extends Controller
                 ])->withInput();
             }
 
-            $lastPayment = Payment::orderBy('id', 'desc')->first();
-            $nextId = $lastPayment ? $lastPayment->id + 1 : 1;
+            // Generate atomic reference number using UUID
+            $referenceNumber = 'PAY-' . strtoupper(substr(str_replace('-', '', (string)\Illuminate\Support\Str::uuid()), 0, 8));
 
             Payment::create([
                 'bill_id' => $validated['bill_id'],
@@ -65,7 +65,7 @@ class PaymentController extends Controller
                 'payment_date' => $validated['payment_date'],
                 'payment_method' => $validated['payment_method'],
                 'notes' => $validated['notes'] ?? null,
-                'reference_number' => 'PAY-' . str_pad($nextId, 6, '0', STR_PAD_LEFT),
+                'reference_number' => $referenceNumber,
             ]);
 
             // Update bill payment status
